@@ -1,4 +1,33 @@
 package com.gamestore.connection;
 
+import io.github.cdimascio.dotenv.Dotenv;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+
 public class ConexionBD {
+    private static final Dotenv dotenv = Dotenv.configure()
+            .filename(".env")
+            .ignoreIfMissing()
+            .load();
+
+    private static final String URL = dotenv.get("DB_URL");
+    //variable enviroment
+    private static final String USER = dotenv.get("DB_USER");
+    private static final String PASSWORD = dotenv.get("DB_PASSWORD");
+
+    // Constructor privado: esta es una clase de utilidad estática
+    private ConexionBD() {
+    }
+
+    public static Connection obtenerConexion() throws SQLException {
+        if (URL == null || USER == null || PASSWORD == null) {
+            throw new IllegalStateException(
+                    "Faltan variables de configuración de la base de datos en el archivo .env"
+            );
+        }
+
+        return DriverManager.getConnection(URL, USER, PASSWORD);
+    }
 }
