@@ -7,13 +7,13 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 
 public class ConexionBD {
-    private static final Dotenv dotenv = Dotenv.configure()
+    private static final Dotenv dotenv = Dotenv.configure() // .directory("/ruta/a/tu/carpeta") // Opcional: si no está en la raíz
+            .ignoreIfMissing() // Especifica el nombre exacto del archivo
             .filename(".env")
-            .ignoreIfMissing()
             .load();
 
     private static final String URL = dotenv.get("DB_URL");
-    //variable enviroment
+    // ejemplo de la variable environment: DB_URL=jdbc:mysql://HOST:PUERTO/railway?sslMode=REQUIRED
     private static final String USER = dotenv.get("DB_USER");
     private static final String PASSWORD = dotenv.get("DB_PASSWORD");
 
