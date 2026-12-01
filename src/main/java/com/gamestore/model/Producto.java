@@ -3,23 +3,26 @@ package com.gamestore.model;
 import java.math.BigDecimal;
 
 public class Producto {
-    int id;
+    int productoId;
     String nombre;
     BigDecimal precio;
     int stock;
     int categoriaId;
 
-    public Producto(int id, String nombre, BigDecimal precio, int stock, int categoriaID){
-        this.id = id;
-
-
+    public Producto(int productoId, String nombre, BigDecimal precio, int stock, int categoriaID){
+        this.productoId = productoId;
+        setNombre(nombre);
+        setPrecio(precio);
+        setStock(stock);
+        //La categoria proviene del objeto Categoria
+        this.categoriaId = categoriaID;
     }
 
     /**
      * Devuelve el ID del videojuego
      * @return
      */
-    public int getId(){ return id; }
+    public int getId(){ return productoId; }
 
     /**
      * Devuelve el nombre del producto
