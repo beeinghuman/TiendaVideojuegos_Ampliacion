@@ -5,10 +5,14 @@
 
 package com.gamestore.repository.impl;
 
+import com.gamestore.connection.ConexionBD;
 import com.gamestore.model.Producto;
 import com.gamestore.repository.ProductRepository;
 
 import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.util.List;
 
 public class MySQLProductRepository implements ProductRepository {
@@ -28,13 +32,46 @@ public class MySQLProductRepository implements ProductRepository {
         return null;
     }
 
+    /**
+     * Busca un videojuego en la base de datos a partir de su identificador.
+     *
+     * Ejecuta una consulta SELECT sobre la tabla productos y, si encuentra
+     * una fila con ese id, la convierte en un objeto Producto.
+     *
+     * @param id identificador del videojuego
+     * @return el Producto encontrado, o null si no existe
+     */
     @Override
     public Producto findById(int id) {
+        String sqlBuscar= "SELECT id,nombre,precio,stock,categoria_id FROM productos WHERE id = ?";
+
+        try(Connection con= ConexionBD.obtenerConexion()){
+            PreparedStatement ps=con.prepareStatement(sqlBuscar);
+
+            ps.setInt(1, id);
+
+            try(ResultSet rs=ps.executeQuery()){
+                 if(rs.next()){
+                     System.out.println("Se ha encontrado el id: " + id);
+                    return new Producto(
+                            rs.getInt("id"),
+                            rs.getString("nombre"),
+                            rs.getBigDecimal("precio"),
+                            rs.getInt("stock"),
+                            rs.getInt("categoria_id"));
+                }
+            }catch (SQLException e){
+                System.err.println("Error al buscar el producto con id: " + id );
+            }
+        }catch (SQLException e){
+            System.err.println("Error al buscar el producto con id: " + id );
+        }
+        System.out.println("No existe ningún videojuego con el id: " + id);
         return null;
     }
 
     @Override
-    public List<Producto> findByCategoria(int categoriaId) {
+    public List<Producto> findByCategoria(int categoriaId)  {
         return null;
     }
 
