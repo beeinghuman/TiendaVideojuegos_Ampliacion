@@ -9,10 +9,15 @@ import com.gamestore.connection.ConexionBD;
 import com.gamestore.model.Producto;
 import com.gamestore.repository.ProductRepository;
 
+import javax.xml.transform.Source;
+import java.math.BigDecimal;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
+import java.util.ArrayList;
+
 import java.util.List;
 
 public class MySQLProductRepository implements ProductRepository {
@@ -29,6 +34,27 @@ public class MySQLProductRepository implements ProductRepository {
 
     @Override
     public List<Producto> findAll() {
+        List<Producto> productos = new ArrayList<>();
+      try(Statement st = con.createStatement()){
+          ResultSet rs = st.executeQuery("SELECT id, nombre, precio, stock, categoria_id FROM productos");
+
+          while(rs.next()){
+              int id = rs.getInt("id");
+              String nombre = rs.getString("nombre");
+              BigDecimal precio = rs.getBigDecimal("precio");
+              int stock = rs.getInt("stock");
+              int categoriaID = rs.getInt("categoria_id");
+
+              productos.add(new Producto(id,nombre,precio,stock,categoriaID));
+
+          }
+
+          return productos;
+
+      }catch (SQLException e){
+          System.out.println(e.getMessage());
+
+      }
         return null;
     }
 
