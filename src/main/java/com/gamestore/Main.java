@@ -1,6 +1,8 @@
 package com.gamestore;
 
 import com.gamestore.connection.ConexionBD;
+import com.gamestore.repository.ProductRepository;
+import com.gamestore.repository.impl.MySQLProductRepository;
 
 import java.sql.Connection;
 import java.sql.DatabaseMetaData;
@@ -12,8 +14,9 @@ public class Main {
         System.out.println("Iniciando prueba de conexión...");
 
 
-        try (
-                Connection conexion = ConexionBD.obtenerConexion()) {
+        try (Connection conexion = ConexionBD.obtenerConexion()) {
+            ProductRepository repository = new MySQLProductRepository(conexion);
+
 
             System.out.println("¡Conexión establecida correctamente!");
             DatabaseMetaData datos = conexion.getMetaData();
