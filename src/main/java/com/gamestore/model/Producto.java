@@ -68,9 +68,14 @@ public class Producto {
     public int getCategoriaId(){ return categoriaId; }
 
 
-
-
-
-
-
+    @Override
+    public String toString() {
+        return "Producto{" +
+                "productoId=" + productoId +
+                ", nombre='" + nombre + '\'' +
+                ", precio=" + precio +
+                ", stock=" + stock +
+                ", categoriaId=" + categoriaId +
+                '}';
+    }
 }
