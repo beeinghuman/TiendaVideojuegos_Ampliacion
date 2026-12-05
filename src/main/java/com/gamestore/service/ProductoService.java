@@ -9,6 +9,7 @@ package com.gamestore.service;
 import com.gamestore.model.Producto;
 import com.gamestore.repository.ProductRepository;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 public class ProductoService {
@@ -88,7 +89,32 @@ public class ProductoService {
         return producto;
 
     }
-    public void modificarProducto(){
+
+
+    /**
+     * Método que se encarga de modificar un videojuego
+     * existente.
+     * @param producto con los datos modificados
+     * @return true si se ha modificado, false si no existe o los datos no son validos
+     */
+    public boolean modificarProducto(Producto producto){
+        if (producto == null) {
+            System.out.println("El producto no puede ser nulo.");
+            return false;
+        }
+
+        if (!ValidarId(producto.getId())) {
+            System.out.println("No existe ningún producto con id " + producto.getId());
+            return false;
+        }
+
+        if (!validarDatos(producto)) {
+            return false;
+        }
+
+        boolean modificado = productRepository.update(producto);
+        System.out.println(modificado ? "Producto modificado correctamente." : "No se pudo modificar el producto.");
+        return modificado;
 
     }
 
@@ -121,5 +147,28 @@ public class ProductoService {
 
         return eliminarProducto;
 
+    }
+
+
+    /**
+     * Método que se encarga de comprobar que el producto
+     * tiene nombre y que el precio y el stock no son negativos
+     * @param producto producto a validar
+     * @return true si los datos son validos, false si alguno no lo es
+     */
+    private boolean validarDatos(Producto producto) {
+        if (producto.getNombre() == null || producto.getNombre().isBlank()) {
+            System.out.println("El nombre es obligatorio.");
+            return false;
+        }
+        if (producto.getPrecio() == null || producto.getPrecio().compareTo(BigDecimal.ZERO) < 0) {
+            System.out.println("El precio no puede ser negativo.");
+            return false;
+        }
+        if (producto.getStock() < 0) {
+            System.out.println("El stock no puede ser negativo.");
+            return false;
+        }
+        return true;
     }
 }
