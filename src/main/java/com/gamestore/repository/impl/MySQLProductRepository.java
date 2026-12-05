@@ -133,9 +133,26 @@ public class MySQLProductRepository implements ProductRepository {
         return false;
     }
 
+    /**
+     * Elimina un producto de la base de datos a partir de su identificador.
+     * Ejecuta una sentencia DELETE sobre la tabla productos y comprueba
+     * cuántas filas se han visto afectadas.
+     * @param id identificador del producto a eliminar
+     * @return true si se eliminó el producto, false si no existe o hubo un error con la base de datos
+     */
     @Override
     public boolean delete(int id) {
-        return false;
+        String sqlEliminar = "DELETE id,nombre,precio,stock,categoria_id FROM productos WHERE id= ? ";
+        boolean eliminar =false;
+
+        try(PreparedStatement  ps =con.prepareStatement(sqlEliminar)){
+            ps.setInt(1, id);
+            eliminar=ps.executeUpdate() > 0;
+        }catch(SQLException e){
+            System.err.println("Error al eliminar el producto con id " + id);
+            return false;
+        }
+        return eliminar;
     }
 
     public Connection getCon() {

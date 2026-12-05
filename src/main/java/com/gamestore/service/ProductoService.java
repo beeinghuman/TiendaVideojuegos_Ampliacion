@@ -19,6 +19,16 @@ public class ProductoService {
     public ProductoService(ProductRepository productRepository){
         this.productRepository = productRepository;
     }
+    /**
+     * Validación común del id para buscar, modificar y eliminar.
+     */
+    private boolean ValidarId(int id) {
+        if (id <= 0) {
+            System.err.println("Error: El id debe ser un numero positivo");
+            return false;
+        }
+        return true;
+    }
 
     /**
      * Método que se encarga de mostrar todos los
@@ -40,8 +50,7 @@ public class ProductoService {
      * @return el Producto encontrado, o null si no existe o el id no es válido
      */
     public Producto buscarProducto(int id) {
-        if (id <= 0) {
-            System.out.println("El id debe ser un numero positivo");
+        if (!ValidarId(id)) {
             return null;
         }
         Producto producto = productRepository.findById(id);
@@ -60,7 +69,30 @@ public class ProductoService {
 
     }
 
-    public void eliminarJuego(){
+    /**
+     * Elimina un videojuego a partir de su id.
+     * @param id identificador del producto a eliminar
+     * @return true si se eliminó, false en caso contrario
+     */
+    public boolean eliminarJuego(int id){
+
+        if (!ValidarId(id)) {
+            return false;
+        }
+
+        if(productRepository.findById(id)==null){
+            System.out.println("No existe ningun producto con el id: " + id);
+            return false;
+        }
+         boolean eliminarProducto= productRepository.delete(id);
+
+        if(eliminarProducto){
+            System.out.println("El producto con el id: " + id + " se ha eliminado correctamente");
+        }else{
+            System.err.println("No se puedo eliminar el producto con id: " + id);
+        }
+
+        return eliminarProducto;
 
     }
 }
