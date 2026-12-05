@@ -34,8 +34,8 @@ public class MySQLProductRepository implements ProductRepository {
     /**
      * Método que carga todos los datos de la tabla
      * en una lista de tipo Producto
-     * @return productos si se ha realizado correctamente
-     * @return null en caso de que no exista
+     * @return productos si se ha realizado correctamente y
+     * null en caso de que no exista
      */
     @Override
     public List<Producto> findAll() {
@@ -123,7 +123,7 @@ public class MySQLProductRepository implements ProductRepository {
                 return videojuegos;
             }
         } catch (SQLException e) {
-            System.out.println("Error con la conexion en la base de datos: " + e.getMessage());
+            System.err.println("Error con la conexion en la base de datos: " + e.getMessage());
         }
         return null;
     }
@@ -133,9 +133,30 @@ public class MySQLProductRepository implements ProductRepository {
         return false;
     }
 
+
+    /**
+     * Método que actualiza el producto deseado
+     * Busca la fila por el id del producto y sobreescribe, precio
+     * stock y categoría
+     * @param producto nuevo con el id a modificar y los nuevos valores
+     * @return true si se ha actualizado, false si no existe o da error
+     */
     @Override
     public boolean update(Producto producto) {
-        return false;
+        try(PreparedStatement ps = con.prepareStatement("UPDATE productos SET nombre = ?, precio= ?, stock= ?, categoria_id=? WHERE id = ?")){
+            ps.setString(1, producto.getNombre());
+            ps.setBigDecimal(2, producto.getPrecio());
+            ps.setInt(3, producto.getStock());
+            ps.setInt(4, producto.getCategoriaId());
+            ps.setInt(5, producto.getId());
+
+            int filas = ps.executeUpdate();
+            return filas >0;
+        }catch(SQLException e){
+            System.err.println("Error al actualizar el producto: " + e.getMessage());
+            return false;
+        }
+
     }
 
     @Override
