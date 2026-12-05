@@ -33,8 +33,10 @@ public class ProductoService {
 
     }
 
-    public Producto buscarProducto(){
-        return null; // modificar
+
+    public Producto buscarProducto(int id){
+        return null;
+
     }
 
     public void modificarProducto(){
