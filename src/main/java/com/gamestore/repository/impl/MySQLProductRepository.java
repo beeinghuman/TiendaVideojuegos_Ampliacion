@@ -76,14 +76,10 @@ public class MySQLProductRepository implements ProductRepository {
     public Producto findById(int id) {
         String sqlBuscar= "SELECT id,nombre,precio,stock,categoria_id FROM productos WHERE id = ?";
 
-        try(Connection con= ConexionBD.obtenerConexion()){
-            PreparedStatement ps=con.prepareStatement(sqlBuscar);
-
+        try (PreparedStatement ps = con.prepareStatement(sqlBuscar)) {
             ps.setInt(1, id);
-
-            try(ResultSet rs=ps.executeQuery()){
-                 if(rs.next()){
-                     System.out.println("Se ha encontrado el id: " + id);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
                     return new Producto(
                             rs.getInt("id"),
                             rs.getString("nombre"),
@@ -91,13 +87,10 @@ public class MySQLProductRepository implements ProductRepository {
                             rs.getInt("stock"),
                             rs.getInt("categoria_id"));
                 }
-            }catch (SQLException e){
-                System.err.println("Error al buscar el producto con id: " + id );
             }
-        }catch (SQLException e){
-            System.err.println("Error al buscar el producto con id: " + id );
+        } catch (SQLException e) {
+            System.err.println("Error al buscar el producto con id: " + id);
         }
-        System.out.println("No existe ningún videojuego con el id: " + id);
         return null;
     }
 
