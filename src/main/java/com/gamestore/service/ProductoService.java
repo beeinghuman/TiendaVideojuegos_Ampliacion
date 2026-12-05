@@ -10,16 +10,22 @@ import com.gamestore.model.Producto;
 import com.gamestore.repository.ProductRepository;
 
 public class ProductoService {
+    private ProductRepository productRepository;
 
     /**
      * Recibe una instancia de objeto tipo ProductRepository
      * @param productRepository Objeto de tipo productRepository
      */
     public ProductoService(ProductRepository productRepository){
-
+        this.productRepository = productRepository;
     }
 
+    /**
+     * Método que se encarga de mostrar todos los
+     * datos de la tabla
+     */
     public void listarProductos(){
+
 
     }
 
