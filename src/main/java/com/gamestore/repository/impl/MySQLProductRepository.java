@@ -128,12 +128,6 @@ public class MySQLProductRepository implements ProductRepository {
         return null;
     }
 
-    @Override
-    public boolean save(Producto producto) {
-        return false;
-    }
-
-
     /**
      * Método que actualiza el producto deseado
      * Busca la fila por el id del producto y sobreescribe, precio
@@ -157,6 +151,27 @@ public class MySQLProductRepository implements ProductRepository {
             return false;
         }
 
+    }
+
+    /**
+     * El metodo guarda un Producto en una base de datos
+     * @param producto
+     * @return boolean dependiendo de si fue existoso o no el guardado
+     */
+    @Override
+    public boolean save(Producto producto){
+
+        try (PreparedStatement ps = con.prepareStatement("INSERT INTO productos (nombre=?, precio=?, stock=?, categoria_id=?)")){
+            ps.setString(1, producto.getNombre());
+            ps.setBigDecimal(2, producto.getPrecio());
+            ps.setInt(3, producto.getStock());
+            ps.setInt(4, producto.getCategoriaId());
+
+            return ps.executeUpdate() > 0;
+        } catch (SQLException e){
+            System.out.println("Error en la insercion del elemento: " + e.getMessage());
+        }
+        return false;
     }
 
     /**

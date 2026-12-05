@@ -118,8 +118,15 @@ public class ProductoService {
 
     }
 
-    public void registrarProducto(){
-
+    /**
+     * Guarda un producto en la base de datos si sus datos son correctos
+     * @param producto producto a guardar
+     */
+    public void registrarProducto(Producto producto){
+        if (validarDatos(producto)){
+            if (productRepository.save(producto)) System.out.println("Producto guardado correctamente");
+            else System.out.println("No se pudieron guardar los datos");
+        } else System.out.println("Datos del producto invalidos");
     }
 
     /**
