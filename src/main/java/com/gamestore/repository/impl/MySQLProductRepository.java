@@ -8,7 +8,6 @@ package com.gamestore.repository.impl;
 import com.gamestore.connection.ConexionBD;
 import com.gamestore.model.Producto;
 import com.gamestore.repository.ProductRepository;
-
 import javax.xml.transform.Source;
 import java.math.BigDecimal;
 import java.sql.Connection;
@@ -32,6 +31,12 @@ public class MySQLProductRepository implements ProductRepository {
         setCon(connection);
     }
 
+    /**
+     * Método que carga todos los datos de la tabla
+     * en una lista de tipo Producto
+     * @return productos si se ha realizado correctamente
+     * @return null en caso de que no exista
+     */
     @Override
     public List<Producto> findAll() {
         List<Producto> productos = new ArrayList<>();
