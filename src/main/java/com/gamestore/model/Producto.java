@@ -70,12 +70,10 @@ public class Producto {
 
     @Override
     public String toString() {
-        return "Producto{" +
-                "productoId=" + productoId +
+        return "productoId=" + productoId +
                 ", nombre='" + nombre + '\'' +
                 ", precio=" + precio +
                 ", stock=" + stock +
-                ", categoriaId=" + categoriaId +
-                '}';
+                ", categoriaId=" + categoriaId;
     }
 }

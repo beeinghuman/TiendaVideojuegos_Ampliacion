@@ -21,12 +21,35 @@ public class ProductoService {
     public ProductoService(ProductRepository productRepository){
         this.productRepository = productRepository;
     }
+
     /**
      * Validación común del id para buscar, modificar y eliminar.
      */
     private boolean ValidarId(int id) {
         if (id <= 0) {
             System.err.println("Error: El id debe ser un numero positivo");
+            return false;
+        }
+        return true;
+    }
+
+    /**
+     * Método que se encarga de comprobar que el producto
+     * tiene nombre y que el precio y el stock no son negativos
+     * @param producto producto a validar
+     * @return true si los datos son validos, false si alguno no lo es
+     */
+    private boolean validarDatos(Producto producto) {
+        if (producto.getNombre() == null || producto.getNombre().isBlank()) {
+            System.out.println("El nombre es obligatorio.");
+            return false;
+        }
+        if (producto.getPrecio() == null || producto.getPrecio().compareTo(BigDecimal.ZERO) < 0) {
+            System.out.println("El precio no puede ser negativo.");
+            return false;
+        }
+        if (producto.getStock() < 0) {
+            System.out.println("El stock no puede ser negativo.");
             return false;
         }
         return true;
@@ -82,6 +105,7 @@ public class ProductoService {
             return null;
         }
         Producto producto = productRepository.findById(id);
+        System.out.println("Producto encontrado: " + producto);
 
         if(producto==null){
             System.out.println("No existe ningun producto con el id: " + id);
@@ -156,26 +180,4 @@ public class ProductoService {
 
     }
 
-
-    /**
-     * Método que se encarga de comprobar que el producto
-     * tiene nombre y que el precio y el stock no son negativos
-     * @param producto producto a validar
-     * @return true si los datos son validos, false si alguno no lo es
-     */
-    private boolean validarDatos(Producto producto) {
-        if (producto.getNombre() == null || producto.getNombre().isBlank()) {
-            System.out.println("El nombre es obligatorio.");
-            return false;
-        }
-        if (producto.getPrecio() == null || producto.getPrecio().compareTo(BigDecimal.ZERO) < 0) {
-            System.out.println("El precio no puede ser negativo.");
-            return false;
-        }
-        if (producto.getStock() < 0) {
-            System.out.println("El stock no puede ser negativo.");
-            return false;
-        }
-        return true;
-    }
 }
