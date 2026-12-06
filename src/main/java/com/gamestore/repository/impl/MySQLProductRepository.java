@@ -74,13 +74,13 @@ public class MySQLProductRepository implements ProductRepository {
      */
     @Override
     public Producto findById(int id) {
-        String sqlBuscar= "SELECT id,nombre,precio,stock,categoria_id FROM productos WHERE id = ?";
+        String sqlBuscar= "SELECT id, nombre, precio, stock, categoria_id FROM productos WHERE id = ?";
 
         try (PreparedStatement ps = con.prepareStatement(sqlBuscar)) {
             ps.setInt(1, id);
             try (ResultSet rs = ps.executeQuery()) {
-                if (rs.next()) {
-                    return new Producto(
+                while (rs.next()) {
+                     return new Producto(
                             rs.getInt("id"),
                             rs.getString("nombre"),
                             rs.getBigDecimal("precio"),
@@ -103,7 +103,7 @@ public class MySQLProductRepository implements ProductRepository {
     public List<Producto> findByCategoria(int categoriaId) {
 
         try {
-            PreparedStatement ps = con.prepareStatement("SELECT id,nombre,precio,stock,categoria_id FROM producto WHERE categoria = ?");
+            PreparedStatement ps = con.prepareStatement("SELECT id, nombre, precio, stock, categoria_id FROM productos WHERE categoria_id = ?");
             ps.setInt(1, categoriaId);
 
             List<Producto> videojuegos = new ArrayList<>();
@@ -161,11 +161,12 @@ public class MySQLProductRepository implements ProductRepository {
     @Override
     public boolean save(Producto producto){
 
-        try (PreparedStatement ps = con.prepareStatement("INSERT INTO productos (nombre=?, precio=?, stock=?, categoria_id=?)")){
-            ps.setString(1, producto.getNombre());
-            ps.setBigDecimal(2, producto.getPrecio());
-            ps.setInt(3, producto.getStock());
-            ps.setInt(4, producto.getCategoriaId());
+        try (PreparedStatement ps = con.prepareStatement("INSERT INTO productos (id, nombre, precio, stock, categoria_id) VALUES (?, ?, ?, ?, ?)")){
+           ps.setInt(1, producto.getId());
+            ps.setString(2, producto.getNombre());
+            ps.setBigDecimal(3, producto.getPrecio());
+            ps.setInt(4, producto.getStock());
+            ps.setInt(5, producto.getCategoriaId());
 
             return ps.executeUpdate() > 0;
         } catch (SQLException e){
@@ -183,14 +184,14 @@ public class MySQLProductRepository implements ProductRepository {
      */
     @Override
     public boolean delete(int id) {
-        String sqlEliminar = "DELETE id,nombre,precio,stock,categoria_id FROM productos WHERE id= ? ";
+        String sqlEliminar = "DELETE FROM productos WHERE id= ? ";
         boolean eliminar =false;
 
         try(PreparedStatement  ps =con.prepareStatement(sqlEliminar)){
             ps.setInt(1, id);
             eliminar=ps.executeUpdate() > 0;
         }catch(SQLException e){
-            System.err.println("Error al eliminar el producto con id " + id);
+            System.err.println("Error al eliminar el producto con id " + id + e.getMessage());
             return false;
         }
         return eliminar;
