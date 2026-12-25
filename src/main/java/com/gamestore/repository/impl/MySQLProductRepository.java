@@ -10,11 +10,7 @@ import com.gamestore.model.Producto;
 import com.gamestore.repository.ProductRepository;
 import javax.xml.transform.Source;
 import java.math.BigDecimal;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.sql.Statement;
+import java.sql.*;
 import java.util.ArrayList;
 
 import java.util.List;
@@ -95,6 +91,33 @@ public class MySQLProductRepository implements ProductRepository {
     }
 
     /**
+     * Método que se encarga de buscar los productos con stock bajo
+     * a partir de un procedimiento
+     * @param limite
+     * @return
+     */
+    @Override
+    public List<Producto> findStockBajo(int limite) {
+        List<Producto> productos = new ArrayList<>();
+        try (CallableStatement cs = con.prepareCall("{call productos_stock_bajo(?)}")) {
+            cs.setInt(1, limite);
+            try (ResultSet rs = cs.executeQuery()) {
+                while (rs.next()) {
+                    productos.add(new Producto(
+                            rs.getInt("id"),
+                            rs.getString("nombre"),
+                            rs.getBigDecimal("precio"),
+                            rs.getInt("stock"),
+                            rs.getInt("categoria_id")));
+                }
+            }
+        } catch (SQLException e) {
+            System.err.println("Error al ejecutar productos_stock_bajo: " + e.getMessage());
+        }
+        return productos;
+    }
+
+    /**
      * Busca una una serie de productos por una misma categoria
      * @param categoriaId id de la categoria a buscar
      * @return lista de videojuegos por id de categoria, null en caso de error con la base de datos
@@ -171,6 +194,29 @@ public class MySQLProductRepository implements ProductRepository {
             return ps.executeUpdate() > 0;
         } catch (SQLException e){
             System.out.println("Error en la insercion del elemento: " + e.getMessage());
+        }
+        return false;
+    }
+
+    @Override
+    public boolean saveTwoProd(Producto producto1, Producto producto2) throws SQLException{
+        try{
+            con.setAutoCommit(false);
+            Boolean save1 = save(producto1);
+            Boolean save2 = save(producto2);
+
+            if(save1 == false || save2 == false){
+                con.rollback();
+                return false;
+            }
+            con.commit();
+            return true;
+        } catch (SQLException e){
+            System.out.println("Error en la insercion del elemento: " + e.getMessage());
+            System.out.println("Ha llegado!!");
+            con.rollback();
+        }finally{
+            con.setAutoCommit(true);
         }
         return false;
     }

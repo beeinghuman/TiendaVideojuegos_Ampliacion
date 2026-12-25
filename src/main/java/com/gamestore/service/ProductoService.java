@@ -72,6 +72,27 @@ public class ProductoService {
     }
 
     /**
+     * Método que lista el stock bajo recogido
+     * del método findStockBajo
+     * de la clase MySQLProductRepository
+     * @param limite
+     */
+    public void listarStockBajo(int limite) {
+        if (limite < 0) {
+            System.out.println("El limite no puede ser negativo.");
+            return;
+        }
+        List<Producto> productos = productRepository.findStockBajo(limite);
+        System.out.println("Productos con stock menor que " + limite );
+        if (productos.isEmpty()) {
+            System.out.println("No hay ningún producto");
+        } else {
+            for (Producto p : productos)
+                System.out.println(p);
+        }
+    }
+
+    /**
      * Busca por id de una categoria
      * @param categoriaId id de la categoria a buscar
      */
